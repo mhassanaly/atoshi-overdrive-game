@@ -126,7 +126,7 @@ Open http://localhost:8000. The steps for the leaderboard and the rooms are in [
 
 Game coins have no cash value and are not ATOS. The game never credits ATOS or Force by itself. 
 
-**The economy is private.** Reward amounts, limits and shop prices are kept on the ATOSHI server and are not part of this repository. The numbers in the code are samples, there only so that the screens can be tried.
+**The economy is private.** Reward amounts, limits and shop prices are kept private and are not part of this repository. The numbers in the code are samples, there only so that the screens can be tried.
 
 ## Documents
 
