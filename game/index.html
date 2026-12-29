@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atoshi Overdrive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#02040e">
+<meta name="description" content="Street racing and car combat. 40 missions, 12 cars, 6 against 6 team races, 4 worlds and an endless World Tour. Tap the link and play now!">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Overdrive">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atoshi Overdrive">
+<meta property="og:url" content="https://atoshi-overdrive.vercel.app/game">
+<meta property="og:title" content="Atoshi Overdrive: 3D Racing on Your Phone">
+<meta property="og:description" content="Street racing and car combat. 40 missions, 12 cars, 6 against 6 team races, 4 worlds and an endless World Tour. Tap the link and play now!">
+<meta property="og:image" content="https://atoshi-overdrive.vercel.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The orange Nova race car on a wet neon street at night, with police lights behind it, next to the Atoshi Overdrive logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/sr-800i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/sr-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="boot">
+<div id="stage">
+<canvas id="gl" aria-label="Game view"></canvas>
+
+<div id="boot">
+  <i class="bcov" aria-hidden="true"></i>
+  <svg class="draw" viewBox="0 0 192 192" aria-hidden="true"><circle class="disc" cx="96" cy="96" r="94"/><g class="ln"><path pathLength="1" d="M79 49Q128 66 143 107"/><path pathLength="1" d="M143 107Q108 136 61 133"/><path pathLength="1" d="M61 133Q54 93 79 49"/></g><g class="nd"><circle cx="79" cy="49" r="15.5"/><circle cx="143" cy="107" r="15.5"/><circle cx="61" cy="133" r="15.5"/></g><path class="lg" d="M66 42L54 39L45 47L66 46ZM86 40L98 26L108 27L93 43ZM150 95L163 77L165 88L156 103ZM147 119L157 133L149 143L144 120ZM48 124L28 119L32 129L47 133ZM60 146L67 161L77 165L70 145Z"/></svg>
+  <p class="who"><b>ATOSHI Gaming</b><span data-t="presents">presents</span></p>
+  <div class="load"><i id="bar"></i></div><button id="gate"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></i><span data-t="Tap to play">Tap to play</span></button><small id="gateS" data-t="Turn your sound on">Turn your sound on</small><p id="bootMsg"></p>
+</div>
+
+<section id="s-film" hidden><button id="skip" data-do="skip"><span data-t="Skip">Skip</span></button></section>
+
+<section class="screen" id="s-title" hidden>
+  <div class="cover" aria-hidden="true"><img id="cvr" src="img/cover-tall.webp" alt=""><i class="cop r"></i><i class="cop b"></i></div>
+  <canvas id="fxc" aria-hidden="true"></canvas><i class="ring" aria-hidden="true"></i>
+  <div class="logo3" role="img" aria-label="Atoshi Overdrive"><img class="ld" src="img/logo_drive.webp" alt=""><img class="lo" src="img/logo_over.webp" alt=""><img class="lc" src="img/logo_coin.webp" alt=""><img class="lf" src="img/logo_full.webp" alt=""><i class="shine"></i></div>
+  <button id="tap" data-do="enter"><span data-t="Tap to start">Tap to start</span></button>
+</section>
+
+<section class="screen" id="s-home" hidden>
+  <div class="hud1"><button class="rank" data-go="profile" id="hRank" aria-label="Driver profile"></button><div class="purse"><span data-stars></span><span data-coins></span></div></div>
+  <img class="logo2" src="img/logo_full.webp" alt="Atoshi Overdrive">
+  <button id="seaB" class="ev1" data-go="rewards" aria-label="Season"></button>
+  <div class="cta">
+    <button class="hbC" data-do="harbour"></button>
+    <button class="gold big ev1" id="nextBtn" data-do="play"><span><b data-t="Race">Race</b><small id="nextName"></small></span><svg viewBox="0 0 24 24"><path d="M8.500 5.200v13.600a1 1 0 001.500.900l10.800-6.800a1 1 0 000-1.700L10 4.300a1 1 0 00-1.500.900z"/></svg></button>
+    <ul class="chips" id="nextMeta"></ul><div class="trio"><button class="ev1 tmr" data-do="team"><i data-ic="team"></i><b data-t="Team 6v6">Team 6v6</b><small id="hTm"></small></button><button id="tourBtn" class="ev1" data-do="tour"><i data-ic="tour"></i><b data-t="World Tour">World Tour</b><small id="tourBest"></small></button><button class="ev1 dz" data-do="goClub" data-q="drift"><i data-ic="drift"></i><b data-t="Drift Zone">Drift Zone</b><small id="h_drift"></small></button><button class="ev1 ds" data-do="goClub" data-q="drag"><i data-ic="drag"></i><b data-t="Drag Strip">Drag Strip</b><small id="h_drag"></small></button></div><div class="hd2"><button id="homeDay" data-go="rewards"></button><button id="hTop" data-go="board"><i data-ic="cupi"></i><b data-t="Top 10">Top 10</b></button></div>
+  </div>
+</section>
+
+<section class="screen panel" id="s-setup" hidden><div class="su"><h2 id="suT"></h2>
+  <div id="suBig"></div><div class="seg" id="suSeg"><button data-do="suseg" data-q="crew" data-t="Drivers">Drivers</button><button data-do="suseg" data-q="helmet" data-t="Helmets">Helmets</button><button data-do="suseg" data-q="photo" data-t="Photo">Photo</button></div><div id="suF"></div>
+  <label class="suA" hidden><span data-t="Add photo">Add photo</span><input id="suFile" type="file" accept="image/*"></label>
+  <label class="fl"><span data-t="Driver name">Driver name</span><input id="suN" maxlength="14" autocomplete="nickname" enterkeyhint="done"></label>
+  <div class="two"><div class="fl"><span data-t="Race number">Race number</span><div class="nm"><button data-do="no" data-i="-1" aria-label="Lower">&minus;</button><b id="suNo">7</b><button data-do="no" data-i="1" aria-label="Higher">+</button></div></div><label class="fl"><span data-t="Number plate">Number plate</span><input id="suP" maxlength="8" autocomplete="off" enterkeyhint="done"></label></div>
+  <p class="dim" data-t="Your number and plate go on your car. Your photo stays on this phone.">Your number and plate go on your car. Your photo stays on this phone.</p><p id="suMsg" role="status"></p>
+  <button class="gold big" data-do="saveMe"><b data-t="Save">Save</b></button><button class="blue slim" id="suSkip" data-do="skipMe"></button></div></section>
+
+<section class="screen panel" id="s-profile" hidden>
+  <header class="top"><button class="back" data-go="home" data-t="Back">Back</button><h2 data-t="Driver profile">Driver profile</h2></header>
+  <div class="rew"><article id="pfCard"></article><button class="gold slim" data-go="setup" data-t="Edit profile">Edit profile</button><article class="card"><h3 data-t="Career">Career</h3><div id="pfN"></div></article><article class="card"><h3 data-t="Badges">Badges</h3><ul id="pfBd"></ul></article></div>
+</section>
+
+<section class="screen panel" id="s-levels" hidden>
+  <header class="top"><h2 data-t="Missions">Missions</h2><div class="purse"><span data-stars></span><span data-coins></span></div></header>
+  <div class="seg" id="mSeg"><button data-do="mseg" data-q="career" data-t="Career">Career</button><button data-do="mseg" data-q="drift" data-t="Drift Zone">Drift Zone</button><button data-do="mseg" data-q="drag" data-t="Drag Strip">Drag Strip</button></div><div id="cHead" hidden></div>
+  <button class="hbC" data-do="harbour"></button><div id="wTabs"></div><div id="wHead"></div><div id="worlds"></div>
+</section>
+
+<section class="screen shot" id="s-brief" hidden>
+  <header class="top"><button class="back" data-go="levels" data-t="Back">Back</button><button class="hm" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 2.500L1.500 11.500H5V21h5.200v-6h3.600v6H19v-9.500h3.500z"/></svg></button></header>
+  <div class="brief"><div class="b1"><div class="bh"><i id="bIco"></i><div><p id="bMode"></p><h2 id="bName"></h2></div></div><p id="bWhat"></p><ul class="chips" id="bChips"></ul><div id="bFoe" hidden></div></div><div class="b2"><ul class="goals" id="bGoals"></ul><p id="bBest"></p><button class="gold big" data-do="start"><b data-t="Choose your car">Choose your car</b></button></div></div>
+</section>
+
+<section class="screen" id="s-garage" hidden>
+  <div class="hud1"><div class="coll"><b id="gCount"></b><span data-t="Cars collected">Cars collected</span></div><div class="purse"><span data-stars></span><span data-coins></span></div></div>
+  <button class="arr l" data-do="prevCar" aria-label="Previous car"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9z"/></svg></button><button class="arr r" data-do="nextCar" aria-label="Next car"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z"/></svg></button>
+  <div class="gar"><div id="gView"></div><div class="ttl"><h2 id="gName"></h2><p id="gLine"></p><div class="gx"><button data-do="test"><i data-ic="wheel"></i><span data-t="Test drive">Test drive</span></button><button data-do="share"><i data-ic="trap"></i><span data-t="Share card">Share card</span></button></div></div><div class="seg" id="gTabs"><button data-do="gtab" data-q="cars" data-t="Cars">Cars</button><button data-do="gtab" data-q="up" data-t="Upgrade">Upgrade</button><button data-do="gtab" data-q="style" data-t="Style">Style</button><button data-do="gtab" data-q="tune" data-t="Tune">Tune</button></div><div id="gPane"></div><div id="gHow"></div><button class="gold slim" id="gUse" data-do="use"></button></div>
+</section>
+
+<section class="screen" id="s-pick" hidden>
+  <header class="top"><button class="back" data-do="pickBack" data-t="Back">Back</button><button class="hm" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 2.500L1.500 11.500H5V21h5.200v-6h3.600v6H19v-9.500h3.500z"/></svg></button><div class="ev"><p id="pkW"></p><h2 id="pkN"></h2></div></header>
+  <button class="arr l" data-do="prevCar" aria-label="Previous car"><svg viewBox="0 0 24 24"><path d="M16 3L6 12l10 9z"/></svg></button><button class="arr r" data-do="nextCar" aria-label="Next car"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z"/></svg></button>
+  <div class="gar pk"><div class="ttl"><h2 id="pkCar"></h2><p id="pkLine"></p></div><div id="pkStats"></div><p id="pkTip"></p><div id="pkCars" class="cars row1"></div><button class="gold big" id="pkGo" data-do="go"></button></div>
+</section>
+
+<section class="screen panel" id="s-rewards" hidden>
+  <header class="top"><h2 data-t="Season">Season</h2><div class="purse"><span data-coins></span></div></header>
+  <div id="seaH"></div>
+  <div class="seg" id="seaT"><button data-do="sea" data-q="today" data-t="Today">Today</button><button data-do="sea" data-q="track" data-t="Track">Track</button><button data-do="sea" data-q="league" data-t="League">League</button><button data-do="sea" data-q="pay" data-t="Rewards">Rewards</button></div>
+  <div class="rew" data-p="today">
+    <article class="card"><div class="ch"><h3 data-t="Today's goals">Today's goals</h3><small id="gLeft"></small><b class="rw" id="gRw"></b></div><div id="miss"></div></article>
+    <article class="card"><div class="ch"><h3 data-t="Race days">Race days</h3><small data-t="Any five days of the week">Any five days of the week</small><b class="rw" id="dRw"></b></div><div id="wDays"></div></article>
+    <article class="card"><div class="ch"><h3 data-t="Weekly Cup">Weekly Cup</h3><small data-t="Three races, the same for everybody">Three races, the same for everybody</small></div><div id="cup"></div></article>
+    <article class="card"><h3 data-t="Daily check-in">Daily check-in</h3><div id="days"></div><button class="gold slim" id="ckBtn" data-do="check"></button></article>
+    <article class="card" id="cRank"></article>
+  </div>
+  <div class="rew" data-p="track"><article class="card"><div id="trk"></div></article><article class="card" id="trkV"></article></div>
+  <div class="rew" data-p="league"><article class="card" id="lea"></article></div>
+  <div class="rew" data-p="pay"><article class="card" id="payL"></article></div>
+</section>
+
+<section class="screen panel" id="s-shop" hidden>
+  <header class="top"><h2 data-t="Shop">Shop</h2><div class="purse"><span data-coins></span></div></header>
+  <div class="spW"><div id="spHero"></div>
+  <div class="spK"><div class="spHd"><h3 data-t="Coins">Coins</h3><p id="spNote" role="note"></p></div><div id="spC"></div>
+  <button id="spAd" data-do="spAd"><i class="pl"><svg viewBox="0 0 24 24"><path d="M7 3l13 9-13 9z"/></svg></i><span id="spAdT"></span><strong id="spAdN"></strong></button></div>
+  <div class="spO"><div class="spHd"><h3 data-t="Looks">Looks</h3></div><div id="spL"></div></div>
+  <article class="card" id="spH" hidden><h3 data-t="Your purchases">Your purchases</h3><ul id="spHl"></ul></article></div>
+</section>
+<section class="screen panel" id="s-board" hidden>
+  <header class="top"><h2 data-t="Leaderboard">Leaderboard</h2><div class="purse"><span data-stars></span><span data-coins></span></div></header>
+  <p id="bdS"></p><div class="seg" id="bdT"><button data-do="bdTab" data-q="pts" data-t="This week">This week</button><button data-do="bdTab" data-q="dr" data-t="Drift">Drift</button><button data-do="bdTab" data-q="dg" data-t="Drag">Drag</button><button data-do="bdTab" data-q="to" data-t="World Tour">World Tour</button></div>
+  <div class="bdG"><div><div id="bdP"></div></div><div><div id="bdM"></div><ol id="bdL"></ol></div></div><div class="rew" id="bdH"></div>
+</section>
+
+<section class="screen panel" id="s-settings" hidden>
+  <header class="top"><h2 data-t="Settings">Settings</h2></header>
+  <div class="rew"><article class="card set">
+    <button id="oMus" data-do="mus"><i class="si" data-ic="mus"></i><span data-t="Music">Music</span><b></b></button><button id="oSfx" data-do="sfx"><i class="si" data-ic="sfx"></i><span data-t="Sound effects">Sound effects</span><b></b></button><button id="oHap" data-do="hap"><i class="si" data-ic="hap"></i><span data-t="Vibration">Vibration</span><b></b></button>
+    <div class="row"><i class="si" data-ic="wheel"></i><span data-t="Steering">Steering</span><div class="seg" id="oSt"><button data-do="steer" data-q="buttons" data-t="Buttons">Buttons</button><button data-do="steer" data-q="slide" data-t="Slide">Slide</button><button data-do="steer" data-q="tilt" data-t="Tilt">Tilt</button></div></div><p class="sub" id="stMsg" role="status"></p>
+    <div class="row"><i class="si" data-ic="pedal"></i><span data-t="Pedals">Pedals</span><div class="seg" id="oGa"><button data-do="gas" data-q="1" data-t="Automatic">Automatic</button><button data-do="gas" data-q="0" data-t="Gas and brake">Gas and brake</button></div></div>
+    <div class="row" id="oTl"><i class="si" data-ic="near"></i><span data-t="Sensitivity">Sensitivity</span><div class="seg" id="oTs"><button data-do="sens" data-q="low" data-t="Low">Low</button><button data-do="sens" data-q="mid" data-t="Medium">Medium</button><button data-do="sens" data-q="high" data-t="High">High</button></div><button class="gold slim" data-do="centre" data-t="Centre">Centre</button><div class="tm"><i></i></div></div>
+    <div class="row" id="oVr"><i class="si" data-ic="scr"></i><span data-t="Race screen">Race screen</span><div class="seg" id="oV"><button data-do="view" data-q="side" data-t="Sideways">Sideways</button><button data-do="view" data-q="up" data-t="Upright">Upright</button></div></div>
+    <div class="row"><i class="si" data-ic="cam"></i><span data-t="Camera">Camera</span><div class="seg" id="oC"><button data-do="camSet" data-i="0" data-t="Chase">Chase</button><button data-do="camSet" data-i="1" data-t="Far">Far</button><button data-do="camSet" data-i="2" data-t="Bonnet">Bonnet</button><button data-do="camSet" data-i="3" data-t="Driver">Driver</button></div></div>
+    <div class="row"><i class="si" data-ic="gfx"></i><span data-t="Graphics">Graphics</span><div class="seg" id="oQ"><button data-do="q" data-q="auto" data-t="Auto">Auto</button><button data-do="q" data-q="low" data-t="Low">Low</button><button data-do="q" data-q="med" data-t="Medium">Medium</button><button data-do="q" data-q="high" data-t="High">High</button><button data-do="q" data-q="ultra" data-t="Ultra">Ultra</button></div></div><button id="oFps" data-do="fpsT"><i class="si" data-ic="trap"></i><span data-t="Show frames per second">Show frames per second</span><b></b></button>
+    <div class="row"><i class="si" data-ic="tour"></i><span data-t="Language">Language</span><div class="seg" id="oL"><button data-do="lang" data-q="en">English</button><button data-do="lang" data-q="zh">繁體中文</button></div></div>
+  </article><article class="card set"><button data-do="help"><i class="si" data-ic="help"></i><span data-t="How to drive">How to drive</span></button><button data-go="ads"><i class="si" data-ic="ads"></i><span data-t="For sponsors">For sponsors</span><b class="lk" data-t="Ad studio">Ad studio</b></button></article>
+  <p class="note" data-t="Progress is saved on this device. Game coins are only for upgrades. They are not ATOS and have no cash value.">Progress is saved on this device. Game coins are only for upgrades. They are not ATOS and have no cash value.</p></div>
+</section>
+
+<section class="screen panel" id="s-ads" hidden>
+  <header class="top"><button class="back" data-go="settings" data-t="Back">Back</button><h2>Ad studio</h2></header>
+  <div class="ads">
+    <article class="card maker"><canvas id="pvB" width="768" height="432"></canvas><canvas id="pvG" width="1024" height="128"></canvas><p class="sub">The billboard and the gate banner, as players see them. The LED boards along the track use the same design.</p></article>
+    <article class="card form"><h3>New campaign</h3><label>Brand name<input id="aName" maxlength="22" placeholder="Brand name"></label><label>Headline<input id="aText" maxlength="34" placeholder="Short headline"></label><div class="two"><label>Main colour<input id="aCol" type="color" value="#1748cc"></label><label>Second colour<input id="aCol2" type="color" value="#081a52"></label></div><label>Picture (optional)<input id="aFile" type="file" accept="image/*"></label><button class="gold slim" data-do="adSave">Put it on the road</button><p id="aMsg" role="status"></p></article>
+    <article class="card"><h3>Your campaigns</h3><ul id="adList"></ul></article>
+    <article class="card"><h3>Seconds on screen</h3><div id="adRep"></div></article>
+  </div>
+</section>
+
+<nav id="tabs" hidden>
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M12 2.500L1.500 11.500H5V21h5.200v-6h3.600v6H19v-9.500h3.500z"/></svg><span data-t="Home">Home</span></button>
+  <button data-go="levels"><svg viewBox="0 0 24 24"><path d="M4 21V3h2v1h13l-2.500 4.500L19 13H6v8z"/></svg><span data-t="Missions">Missions</span></button>
+  <button data-go="garage" id="tabG"><svg viewBox="0 0 24 24"><path d="M12 3l10 6v12h-3v-9H5v9H2V9zM7 14h10v2.500H7zm0 4h10V21H7z"/></svg><span data-t="Garage">Garage</span></button>
+  <button data-go="shop"><svg viewBox="0 0 24 24"><path d="M7 7a5 5 0 0110 0h3.500l1 14.500h-19L3.500 7zm2.200 0h5.600a2.800 2.800 0 00-5.600 0zM7.500 10v2.500h2V10zm7 0v2.500h2V10z"/></svg><span data-t="Shop">Shop</span></button>
+  <button data-go="board"><svg viewBox="0 0 24 24"><path d="M9 3h6v18H9zM2 10h6v11H2zm14 4h6v7h-6z"/></svg><span data-t="Ranks">Ranks</span></button>
+  <button data-go="rewards" id="tabR"><svg viewBox="0 0 24 24"><path d="M3 8h4.300A3 3 0 0112 4.500 3 3 0 0116.700 8H21v4h-8V8h-2v4H3zm1 6h7v7H4zm9 0h7v7h-7z"/></svg><span data-t="Season">Season</span></button>
+  <button data-go="settings"><svg viewBox="0 0 24 24"><path d="M10.300 2h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900L1.400 14.300v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8zM12 8.500a3.500 3.500 0 100 7 3.500 3.500 0 000-7z"/></svg><span data-t="Settings">Settings</span></button>
+</nav>
+
+<section class="screen" id="s-load" hidden>
+  <div class="qb"><img id="ldEye" alt=""><div id="ldTun"></div><i class="qg"></i><i class="qs a"></i><i class="qs b"></i><div id="ldCar"></div><i class="qv"></i></div>
+  <div class="qh"><span class="qn tl"></span><span class="qn tr"></span><span class="qn bl"></span><span class="qn br"></span><b id="ldNo" aria-hidden="true"></b>
+    <div class="qt"><div id="ldKind"></div><h2 id="ldName"></h2><p id="ldWorld"></p><div id="ldGoal"></div></div>
+    <div id="ldVs" hidden></div><div class="qc"><div id="ldStat"></div><figure><canvas id="ldAd" width="640" height="360"></canvas><figcaption data-t="Presented by">Presented by</figcaption></figure></div>
+    <div class="qy"><div id="ldSys"><i><em></em><span data-t="Engine">Engine</span></i><i><em></em><span data-t="Tyres">Tyres</span></i><i><em></em><span data-t="Nitro">Nitro</span></i><i><em></em><span data-t="Track">Track</span></i></div><div class="qr"><i id="ldBar"></i></div></div>
+    <p id="ldTurn"><i></i><span data-t="Turn your phone sideways">Turn your phone sideways</span></p></div>
+  <div class="gsh l"><i></i></div><div class="gsh r"><i></i></div>
+</section>
+
+<section class="screen" id="s-hud" hidden>
+  <i class="vg"></i><div id="tags" aria-hidden="true"></div>
+  <div class="hA"><div id="rankBox"><small id="objL"></small><div><b id="rank">1</b><span><i id="rankS">st</i><i id="rankT">/6</i></span></div></div><div id="km" hidden><b>0.00</b><span>km</span></div><div id="heat" hidden><span data-t="Heat">Heat</span><i></i><i></i><i></i><i></i><i></i></div><ol id="board"></ol><ul class="goals" id="hGoals"></ul></div>
+  <div class="hB"><div class="tl"><span id="hName"></span><span id="hTime">0:00.00</span></div><div id="track"></div><div id="hTeam" hidden></div><div class="tl sm"><span id="hNow"></span><span id="hLeft"></span></div></div>
+  <div class="hC"><div><span id="hCoins"></span><button id="cam" data-do="cam"><i data-ic="cam"></i><b data-t="View">View</b></button><button id="hp" data-do="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div><canvas id="map" width="184" height="184" aria-hidden="true"></canvas></div>
+  <div id="pops" aria-live="off"></div><div id="drift"><b>0</b><span data-t="Drift">Drift</span><i></i></div>
+  <div class="dash"><div id="buffs"><i class="bs"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/></svg></i><i class="bm"><svg viewBox="0 0 24 24"><path d="M4 3h5v9a3 3 0 006 0V3h5v9a8 8 0 01-16 0zM4 8h5v2H4zm11 0h5v2h-5z" fill-rule="evenodd"/></svg></i></div><div class="cells tach" id="tach"><i></i></div><div class="spd"><em id="gear">1</em><b id="kmh">0</b><span>km/h</span></div><div class="gb n" id="nitB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1c1 4-1 6-3 8.500C8.300 11.600 6 13.600 6 17a6 6 0 0012 0c0-3-1.500-5-2.500-6.500-.4 1.500-1 2.500-2 3C14.500 9 15.500 5 13 1z"/></svg><div class="cells"><i id="nit"></i></div></div><div class="gb a" id="armB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/></svg><div class="cells"><i id="arm"></i></div></div><div id="pulses"><span data-t="Pulse">Pulse</span><i></i><i></i><i></i></div></div>
+  <div id="tree" hidden><i></i><i></i><i></i><i></i><i></i></div><div id="shift"><b></b><i></i></div><div id="count"></div><div id="fps" hidden></div><div id="banner"></div>
+  <div class="tc"><div id="slide"><i></i></div><button id="tilt" data-do="centre" aria-label="Centre the motion steering"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 100 21 10.500 10.500 0 000-21zm0 3a7.500 7.500 0 017.300 6H15a3.300 3.300 0 00-6 0H4.700a7.500 7.500 0 017.300-6zM4.700 13.500H8a4 4 0 002.500 2.800v3A7.500 7.500 0 014.700 13.500zm8.800 5.900v-3a4 4 0 002.500-2.900h3.300a7.500 7.500 0 01-5.800 5.900z"/></svg><div class="tm"><i></i></div><em data-t="Tilt to steer">Tilt to steer</em></button><button id="tL" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15.500 3L5 12l10.500 9V15.500L11.500 12l4-3.500z"/></svg></button><button id="tR" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M8.500 3L19 12 8.500 21V15.500l4-3.500-4-3.500z"/></svg></button><button id="tP"><svg viewBox="0 0 24 24"><path d="M12 1l2.500 7.500L22 6l-5 6 5 6-7.500-2.500L12 23l-2.500-7.500L2 18l5-6-5-6 7.500 2.500z"/></svg><em data-t="Pulse">Pulse</em></button><button id="tD"><svg viewBox="0 0 24 24"><path d="M3 20c1-7 4-11 10-12V3l8 7-8 7v-5c-4 0-7 3-10 8z"/></svg><em data-t="Drift" style="font-style:normal">Drift</em></button><button id="tG" class="ped"><svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 012 2l1 15a3 3 0 01-3 3H8a3 3 0 01-3-3L6 4a2 2 0 012-2zm1.500 4v2h5V6zm-.2 4v2h5.400v-2zm-.2 4v2h5.800v-2z" fill-rule="evenodd"/></svg><em data-t="Gas">Gas</em></button><button id="tB" class="ped"><svg viewBox="0 0 24 24"><path d="M5 5h14a3 3 0 013 3v8a3 3 0 01-3 3H5a3 3 0 01-3-3V8a3 3 0 013-3zm1 4v2h12V9zm0 4v2h12v-2z" fill-rule="evenodd"/></svg><em data-t="Brake">Brake</em></button><button id="tN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1c1 4-1 6-3 8.500C8.300 11.600 6 13.600 6 17a6 6 0 0012 0c0-3-1.500-5-2.500-6.500-.4 1.500-1 2.500-2 3C14.500 9 15.500 5 13 1z"/></svg><em data-t="Nitro" style="font-style:normal">Nitro</em></button></div>
+</section>
+
+<div id="cine" aria-hidden="true"></div>
+
+<section id="s-pause" class="over" hidden><h2 data-t="Paused">Paused</h2><p id="pInfo"></p><div class="pb"><button class="gold slim" data-do="resume" data-t="Resume">Resume</button><button class="blue slim" id="pRe" data-do="retry" data-t="Restart race">Restart race</button><button class="blue slim" id="pCam" data-do="cam"></button><button class="blue slim" id="pRot" data-do="rot"></button><button class="blue slim" id="pSt" data-do="pSteer"></button><button class="blue slim" data-do="quit" data-t="Home screen">Home screen</button></div></section>
+<section id="turn" class="over" hidden><div class="phn" aria-hidden="true"><i>ATOSHI</i></div><h2 data-t="Turn your phone sideways">Turn your phone sideways</h2><p data-t="The road is wider and both thumbs have more room. This works even if your screen rotation is locked.">The road is wider and both thumbs have more room. This works even if your screen rotation is locked.</p><button class="gold slim" data-do="turnYes" data-t="Play sideways">Play sideways</button><button class="blue slim" data-do="turnNo" data-t="Stay upright">Stay upright</button></section>
+<section id="steerQ" class="over" hidden><i class="sqb" aria-hidden="true"></i><h2 data-t="How do you want to steer?">How do you want to steer?</h2><div class="sq"><button data-do="sqTilt"><i class="ph1" aria-hidden="true"><u></u></i><b data-t="Tilt your phone">Tilt your phone</b><span data-t="Turn it like a steering wheel">Turn it like a steering wheel</span></button><button data-do="sqBtn"><i class="ph2" aria-hidden="true"><u></u><u></u></i><b data-t="Use buttons">Use buttons</b><span data-t="Tap the arrows">Tap the arrows</span></button></div><p data-t="You can change this in Settings.">You can change this in Settings.</p></section>
+<section id="card" class="over" hidden></section>
+<section id="share" class="over" hidden><img id="shI" alt=""><p data-t="Hold the picture to save it.">Hold the picture to save it.</p><div class="acts"><button class="gold slim" data-do="shGo" data-t="Share">Share</button><button class="blue slim" data-do="shW" data-t="Change place">Change place</button><button class="blue slim" data-do="shX" data-t="Close">Close</button></div></section>
+<section id="help" class="over" hidden><h2 data-t="How to drive">How to drive</h2><ul class="hw"><li class="k-steer"><i><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 100 21 10.500 10.500 0 000-21zm0 3a7.500 7.500 0 017.300 6H15a3.300 3.300 0 00-6 0H4.700a7.500 7.500 0 017.300-6zM4.700 13.500H8a4 4 0 002.500 2.800v3A7.500 7.500 0 014.700 13.500zm8.800 5.900v-3a4 4 0 002.500-2.900h3.300a7.500 7.500 0 01-5.800 5.900z"/></svg></i><b data-t="Steer">Steer</b><span data-t="The car speeds up by itself. You only steer.">The car speeds up by itself. You only steer.</span></li><li class="k-nitro"><i><svg viewBox="0 0 24 24"><path d="M13 1c1 4-1 6-3 8.500C8.300 11.600 6 13.600 6 17a6 6 0 0012 0c0-3-1.500-5-2.500-6.500-.4 1.500-1 2.500-2 3C14.500 9 15.500 5 13 1z"/></svg></i><b data-t="Nitro">Nitro</b><span data-t="Hold for a burst of speed.">Hold for a burst of speed.</span></li><li class="k-drift"><i><svg viewBox="0 0 24 24"><path d="M13 4l8 7-8 7v-4.500C8 13.500 5 15 3 19c0-6 3.500-10.500 10-10.500z"/></svg></i><b data-t="Drift">Drift</b><span data-t="Hold while turning. It fills your nitro.">Hold while turning. It fills your nitro.</span></li><li class="k-pulse"><i><svg viewBox="0 0 24 24"><path d="M12 1l2.300 6.700L21 5.500l-3.800 5.900L23 15l-6.900.6.400 7L12 17.400 7.500 22.600l.4-7L1 15l5.800-3.600L3 5.500l6.700 2.200z"/></svg></i><b data-t="Pulse">Pulse</b><span data-t="Fires at the car ahead.">Fires at the car ahead.</span></li></ul><p class="kb" data-t="Keyboard: arrows, Shift for nitro, Space to drift, F for pulse, C for the view">Keyboard: arrows, Shift for nitro, Space to drift, F for pulse, C for the view</p><button class="gold big" data-do="helpOk"><b data-t="Start driving">Start driving</b><svg viewBox="0 0 24 24"><path d="M8.500 5.200v13.600a1 1 0 001.500.900l10.800-6.800a1 1 0 000-1.700L10 4.300a1 1 0 00-1.500.900z"/></svg></button></section>
+
+<section class="screen" id="s-result" hidden><img id="rWho" alt="" hidden><div class="res"><div class="r1"><h2 id="rTitle"></h2><p id="rSub"></p><ul id="rStars"></ul><ol id="rBoard"></ol></div><div class="r2"><div id="rCar" hidden></div><div id="rSea"></div><div id="rBd" hidden></div><div id="rNums"></div><div class="xp" id="rXp"></div><div class="pay"><div><span data-t="You earned">You earned</span><b id="rPay"></b></div><button id="rDouble" data-do="double" data-t="Watch an ad, double it">Watch an ad, double it</button></div><div class="acts"><button class="gold slim" id="rNext" data-do="next" data-t="Next race">Next race</button><button class="blue slim" data-do="retry" data-t="Race again">Race again</button><button class="blue slim" data-do="home" data-t="Garage" id="rHome">Garage</button><button class="blue slim hmR" data-do="toHome"><svg viewBox="0 0 24 24"><path d="M12 2.500L1.500 11.500H5V21h5.200v-6h3.600v6H19v-9.500h3.500z"/></svg><span data-t="Home">Home</span></button></div><p class="dim" id="rAds"></p></div></div></section>
+<section class="screen" id="s-team" hidden><div class="top"><button class="back" data-do="tmBack" data-t="Back">Back</button><h2 data-t="Team race">Team race</h2><button id="tmCode" data-do="tmShare" hidden></button></div><div id="tmB"></div></section>
+<i id="blk" aria-hidden="true"></i><div id="lbP" aria-hidden="true" hidden></div><div id="lbT" hidden></div>
+<div id="h360" hidden aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M32 3C15 3 3 7 3 12s10 8.500 23 9M61 12c0-5-12-9-29-9M61 12c0 4-7 7-17 8.400" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M22 16.500l7 4.500-7 3zM51 15l-8 5 8 3.500z" fill="currentColor"/></svg><span data-t="Turn the car">Turn the car</span></div>
+<div id="win" hidden></div>
+<div id="reward" class="over" hidden><canvas id="rwC" width="960" height="540"></canvas><p id="rwT" role="status"></p></div>
+<section id="travel" hidden><i class="lead"></i><div class="tv"><img id="tvBg" alt=""><canvas id="tvFx"></canvas><div id="tvCar" class="carL"></div><i class="shade"></i><div class="tt"><p id="tvN"></p><h2 id="tvW"></h2><p id="tvL"></p><ul id="tvS"></ul></div></div></section><div id="toast" role="status"></div>
+</div>
+<script src="js/three.js"></script><script src="js/core.js"></script><script src="js/app.js"></script><script src="js/modes.js"></script><script src="js/ads.js"></script><script src="js/track.js"></script><script src="js/gfx.js"></script><script src="js/cars.js"></script><script src="js/cockpit.js"></script>
+<script src="js/light.js"></script><script src="js/scenery.js"></script><script src="js/worlds.js"></script><script src="js/detail.js"></script><script src="js/audio.js"></script><script src="js/weather.js"></script><script src="js/life.js"></script><script src="js/harbour.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script><script src="js/crash.js"></script><script src="js/board.js"></script><script src="js/lobby.js"></script><script src="js/team.js"></script><script src="js/club.js"></script><script src="js/win.js"></script><script src="js/shop.js"></script><script src="js/launch.js"></script><script src="js/swipe.js"></script>
+</body>
+</html>

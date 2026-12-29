@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overdrive: ATOSHI App Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Race;font-weight:700;src:url(fonts/sr-800i.woff2) format("woff2")}
+@font-face{font-family:Text;font-weight:500;src:url(fonts/sr-500.woff2) format("woff2")}
+@font-face{font-family:Text;font-weight:700;src:url(fonts/sr-700.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{background:#0a1022;color:#eef3ff;font:500 16px/1.4 Text,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:24px}
+h1{font:700 34px/1 Race,Arial;text-transform:uppercase}
+h2{font:700 21px/1 Race,Arial;text-transform:uppercase;margin:22px 0 9px}
+.phone{width:396px;max-width:100%;height:min(844px,92vh);border:8px solid #1c2747;border-radius:34px;overflow:hidden;background:#02040e;flex:none}
+iframe{width:100%;height:100%;border:0;display:block}
+.side{flex:1 1 380px;max-width:600px;min-width:0}
+.note{background:#3a1230;border-left:4px solid #ff4d86;padding:9px 13px;margin:12px 0;font-weight:700}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bal div{background:#16224a;padding:11px 13px}
+.bal b{display:block;font:700 27px/1.1 Race,Arial;color:#ffc65c}
+.bal .f b{color:#8ff0ff}
+.bal span,small{color:#b9c9ec;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 15px;border:0;background:#1d3f9c;color:#fff;font:700 15px Text,Arial;cursor:pointer}
+button[aria-pressed=true]{background:#ff8a1f;color:#0a1020}
+button:focus-visible{outline:3px solid #ffc433}
+ol{list-style:none;padding:0;display:grid;gap:4px;max-height:330px;overflow:auto}
+li{background:#111a38;padding:6px 10px;font-size:14px;border-left:3px solid #35d2ff;overflow-wrap:anywhere}
+li.out{border-color:#ff8a1f}li.no{border-color:#ff4d86}
+li b{color:#fff}
+</style>
+</head>
+<body>
+<div class="phone"><iframe id="g" src="index.html" title="Atoshi Overdrive" allow="accelerometer; gyroscope; fullscreen; autoplay"></iframe></div>
+<main class="side">
+<h1>ATOSHI app test</h1>
+<p class="note">This page plays the part of the ATOSHI app and its server. Every number here is for testing. Nothing is paid.</p>
+<div class="bal"><div class="f"><b id="f">0</b><span>Force</span></div><div><b id="v">0</b><span>Verifying ATOS</span></div><div><b id="a">0</b><span>Verified ATOS</span></div></div>
+<h2>App switches</h2>
+<div class="row"><button id="bR" aria-pressed="true">Rewards open</button><button id="bS" aria-pressed="false">ATOS shop open</button><button id="bL" aria-pressed="false">Chinese</button><button id="bP">Send pause</button><button id="bC">Clear log</button></div>
+<h2>What this server checks</h2>
+<p><small>A reward is paid once for each id. It must belong to a race that was started and finished, that was not faster than the cars can go, and it must match the reward table. The numbers on this page are samples, not the real rewards.</small></p>
+<h2>Messages</h2>
+<ol id="log"></ol>
+</main>
+<script>
+const $ = i => document.getElementById(i), G = $('g'), S = { f: 0, v: 0, a: 50000, paid: {}, runs: {}, open: true, shop: false, zh: false };
+/* The server's own reward table. The amount in the message is never trusted. */
+const TABLE = id => { const [a, b] = id.split(':'); if (/^D\d+$/.test(a)) return { race: ['force', 10], goals: ['atos', 10] }[b]; if (/^W\d+$/.test(a) && b === 'days') return ['atos', 10]; if (/^world[0-3]$/.test(id)) return ['force', 10]; if (id === 'stars') return ['force', 10]; if (/^S\d+$/.test(a) && b === 'league') return ['atos', null]; };
+const PRICE = { 'wrap:camo': 100, 'wrap:check': 100, 'neon:blue': 100, 'neon:orange': 100, 'rim:ocean': 100 };
+const log = (c, t, m) => { const li = document.createElement('li'), b = document.createElement('b'); li.className = c; b.textContent = t + ' '; li.append(b, m); $('log').prepend(li); while ($('log').children.length > 80) $('log').lastChild.remove(); };
+const show = () => { $('f').textContent = S.f.toLocaleString('en-US'); $('v').textContent = S.v.toLocaleString('en-US'); $('a').textContent = S.a.toLocaleString('en-US'); };
+const tell = m => { G.contentWindow.AtoshiGame.receive(m); log('out', 'App: ' + m.type, JSON.stringify({ ...m, type: undefined })); };
+const hello = () => tell({ type: 'hello', lang: S.zh ? 'zh' : 'en', rewards: S.open, shop: S.shop ? PRICE : null, iap: !!S.shop, user: { name: 'Tester', force: S.f, verifying: S.v } });
+const balance = () => { show(); tell({ type: 'balance', force: S.f, verifying: S.v }); };
+/* 5 seconds of track may not be longer than the fastest car with nitro can drive. */
+const fair = r => r && r.end && (r.end.track || []).every((d, i, l) => !i || (d - l[i - 1] >= 0 && d - l[i - 1] < 680));
+function due(m) {
+  const t = TABLE(m.id), no = why => { log('no', 'Refused: ' + m.id, why); tell({ type: 'reward_result', id: m.id, paid: false }); };
+  if (!S.open) return; if (S.paid[m.id]) return no('already paid'); if (!t || t[0] !== m.kind) return no('not in the table'); if (!fair(S.runs[m.run]) && !/^S/.test(m.id)) return no('no fair race for it');
+  const n = t[1] === null ? Math.min(10, m.amount) : t[1]; S.paid[m.id] = 1; if (t[0] === 'force') S.f += n; else S.v += n; tell({ type: 'reward_result', id: m.id, paid: true, amount: n }); balance();
+}
+const wait = [];
+function got(t) {
+  const m = JSON.parse(t); if (m.type === 'haptic') return; const s = { ...m }; delete s.source; delete s.type; if (s.image) s.image = '(picture)'; log('', 'Game: ' + m.type, JSON.stringify(s));
+  if (m.type === 'game_ready') hello(); if (m.type === 'race_started') S.runs[m.run] = { start: Date.now() }; if (/_finished$/.test(m.type) && S.runs[m.run]) S.runs[m.run].end = m;
+  if (m.type === 'reward_due') setTimeout(() => due(m), 700); if (m.type === 'ad_result') setTimeout(() => tell({ type: 'ad_result', done: true }), 900);
+  if (m.type === 'purchase_result') setTimeout(() => tell({ type: 'purchase_result', done: !!S.shop }), 900); /* test: no money */
+  if (m.type === 'pay_result') { const p = PRICE[m.item], ok = S.shop && p === m.atos && S.a >= p; if (ok) S.a -= p; setTimeout(() => { tell({ type: 'pay_result', done: ok }); show(); }, 700); }
+}
+G.addEventListener('load', () => { G.contentWindow.AtoshiApp = { postMessage: got }; });
+const sw = (b, k) => $(b).onclick = () => { S[k] = !S[k]; $(b).setAttribute('aria-pressed', S[k]); hello(); }; sw('bR', 'open'); sw('bS', 'shop'); sw('bL', 'zh'); $('bP').onclick = () => tell({ type: 'pause' }); $('bC').onclick = () => $('log').replaceChildren(); show();
+</script>
+</body>
+</html>

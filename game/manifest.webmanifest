@@ -1,0 +1,28 @@
+{
+ "name": "Atoshi Overdrive",
+ "short_name": "Overdrive",
+ "description": "Street racing and car combat. 40 missions, 12 cars, 4 worlds and an endless World Tour. Tap the link and play now!",
+ "start_url": "/game",
+ "scope": "/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#02040e",
+ "theme_color": "#02040e",
+ "icons": [
+  {
+   "src": "/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

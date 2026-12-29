@@ -1,0 +1,32 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "framework": null,
+ "buildCommand": null,
+ "trailingSlash": false,
+ "rewrites": [
+  {
+   "source": "/game",
+   "destination": "/index.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(models|tex|audio)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400, stale-while-revalidate=604800"
+    }
+   ]
+  },
+  {
+   "source": "/(js|css|img)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  }
+ ]
+}

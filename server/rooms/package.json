@@ -1,0 +1,1 @@
+{ "name": "overdrive-rooms", "private": true, "type": "module", "scripts": { "start": "ROOMS_PORT=8160 node room.js", "test": "node test.js" }, "dependencies": { "ws": "^8.18.0" } }
