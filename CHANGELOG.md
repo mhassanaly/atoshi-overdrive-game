@@ -1,5 +1,7 @@
 # Changelog
 
+**Version 26, 29 December 2026.** Much less memory at the race start. Version 25 could close the page on an iPhone. New race start screen with the player's car on the real road, new calm showroom, no wavy picture during nitro.
+
 **Version 25, 29 December 2026.** Harbour 2:17 AM, a new race built as one sequence. Living weather with puddles, spray and mist. Shops, steam, traffic lights and moving advertising in the city. Car body movement, own pedals as an option, new engine and tyre sound. Low, Medium, High and Ultra picture settings.
 
 **Version 24, 29 December 2026.** New race start with a launch tunnel for each world. Colour table for every world and time of day, wider glow, light in the air, reflections on more roads, new road, paving and LED walls, fuller roadsides.

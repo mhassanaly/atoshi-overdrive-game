@@ -21,13 +21,13 @@
   <br><sub>Filmed in the game itself. <a href="docs/overdrive-film.mp4">The whole film, with sound</a>.</sub>
 </p>
 
-**On this page:** [The start](#every-race-starts-with-a-show) · [Harbour](#harbour-217-am) · [The game](#the-game) · [Worlds](#four-worlds) · [Controls](#controls) · [Graphics](#how-the-picture-is-made) · [Run it](#run-it) · [Folders](#folders) · [Status](#where-it-stands) · [Documents](#documents)
+**On this page:** [The start](#ready-on-the-road) · [Harbour](#harbour-217-am) · [The game](#the-game) · [Worlds](#four-worlds) · [Controls](#controls) · [Graphics](#how-the-picture-is-made) · [Run it](#run-it) · [Folders](#folders) · [Status](#where-it-stands) · [Documents](#documents)
 
-## Every race starts with a show
+## Ready on the road
 
-<img src="docs/page/launch.jpg" width="100%" alt="Four phones with the race start screen: a neon tunnel in orange and blue, white and orange, red, and green, each with a different car">
+<img src="docs/page/launch.jpg" width="100%" alt="Four phones with the race start screen: the player's own car on the road of the next race, in the city, at the coast, in the canyon and in space">
 
-Gates slam shut, a tunnel opens, and your own car powers up. Then it shoots into the race.
+Your own car waits on the road of the next race. Engine, tyres and nitro switch on, the headlights come alive, and it drives off.
 
 ## Harbour, 2:17 AM
 
@@ -91,7 +91,7 @@ A new player only has to steer. The car never steers by itself. It works upright
 | **Colour grading** | A colour table for each world and time of day |
 | **Picture settings** | Low, Medium, High, Ultra, and Auto, which adapts to the phone |
 
-Three.js and plain JavaScript. No build step and no framework. Models and tunnels come from Blender. More in [`docs/architecture.md`](docs/architecture.md).
+Three.js and plain JavaScript. No build step and no framework. Models and pictures of rooms come from Blender. More in [`docs/architecture.md`](docs/architecture.md).
 
 ## Run it
 

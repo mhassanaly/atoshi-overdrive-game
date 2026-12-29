@@ -84,6 +84,6 @@ const Wx = {
     /* Driving through the mist of a rival puts drops on the lens. */
     if (!me && e.s > G.p.s + 3 && e.s < G.p.s + 24 && Math.abs(e.x - G.p.x) < 2.4) this.lens = Math.max(this.lens, .5 * v * wet);
   },
-  /* Hot air behind the exhaust while nitro burns. */
-  haze(G, dt) { const u = G.fin.uniforms.ht.value, p = G.p, on = p.nOn && G.state === 'race' && G.camMode < 2 && Save.quality !== 'low'; this.hz = damp(this.hz, on ? 1 : 0, on ? 5 : 2.2, dt); if (this.hz < .02 || !p.car) return u.set(0, 0, 0); const v = this._h ||= new V3(); G.T.pos(p.s - 3.4, p.x, p.y + .62, v).project(G.cam); u.set(v.x * .5 + .5, v.y * .5 + .5, v.z < 1 ? this.hz : 0); }
+  /* No bending of the picture behind the exhaust: on an upright phone it reached the car and made it look wavy. */
+  haze(G) { G.fin.uniforms.ht.value.set(0, 0, 0); }
 };

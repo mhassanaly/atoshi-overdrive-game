@@ -24,7 +24,7 @@ The road is a line described by two numbers: `s`, the metres driven, and `x`, th
 | `weather.js` | Rain, drops on the lens, puddles, wheel spray, mist |
 | `life.js` | Shops, steam, lamps, traffic lights, moving advertising |
 | `harbour.js` | The race Harbour 2:17 AM: its places, rival and events |
-| `launch.js` | The race start: gates, tunnel, sounds |
+| `launch.js` | The race start: the player's car on the road of the race |
 | `win.js` | The winner scene |
 | `ui.js`, `shop.js`, `board.js`, `lobby.js` | Screens, test shop, leaderboard, the driver on the home screen |
 | `team.js` | Team race, 6 against 6, with private rooms |
@@ -38,4 +38,4 @@ The road is a line described by two numbers: `s`, the metres driven, and `x`, th
 - Settings has Low, Medium, High, Ultra, and Auto, which changes by itself
 
 ## Pictures and models
-Cars, garage, landmarks, launch tunnels and coins were modelled and rendered in Blender by scripts. Models are JSON files in `game/models`, surfaces are in `game/tex`.
+Cars, garage, landmarks, the showroom and coins were modelled and rendered in Blender by scripts. Models are JSON files in `game/models`, surfaces are in `game/tex`.
